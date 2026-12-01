@@ -120,6 +120,7 @@ pub struct Thread {
     /// support threads. This should point to the latest message-like event in the thread and
     /// `is_falling_back` must be set to `true`.
     #[serde(rename = "m.in_reply_to", skip_serializing_if = "Option::is_none")]
+    #[serde(default, deserialize_with = "crate::deserialize_optional_reply")] // SC
     pub in_reply_to: Option<InReplyTo>,
 
     /// Whether the `m.in_reply_to` field is a fallback for older clients or a genuine reply in a

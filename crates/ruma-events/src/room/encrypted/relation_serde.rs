@@ -38,6 +38,7 @@ impl<'de> Deserialize<'de> for Relation {
 #[derive(Default, Deserialize)]
 struct RelationDeHelper {
     #[serde(rename = "m.in_reply_to")]
+    #[serde(default, deserialize_with = "crate::deserialize_optional_reply")] // SC
     in_reply_to: Option<InReplyTo>,
 
     rel_type: Option<String>,

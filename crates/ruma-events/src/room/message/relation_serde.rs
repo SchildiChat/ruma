@@ -89,6 +89,7 @@ pub(crate) struct EventWithRelatesToDeHelper<C> {
 #[derive(Deserialize)]
 pub(crate) struct RelatesToDeHelper {
     #[serde(rename = "m.in_reply_to")]
+    #[serde(default, deserialize_with = "crate::deserialize_optional_reply")] // SC
     in_reply_to: Option<InReplyTo>,
 
     #[serde(flatten)]

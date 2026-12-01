@@ -316,6 +316,7 @@ impl Mentions {
     }
 }
 
+// SC start
 fn deserialize_mentions_user_ids<'de, D>(deserializer: D) -> Result<BTreeSet<OwnedUserId>, D::Error>
 where
     D: serde::Deserializer<'de>,
@@ -349,5 +350,13 @@ where
 
     deserializer.deserialize_seq(SkipInvalid(std::marker::PhantomData))
 }
+
+fn deserialize_optional_reply<'de, D>(deserializer: D) -> Result<Option<relation::InReplyTo>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    Ok(serde_json::from_value(serde_json::Value::deserialize(deserializer)?).ok())
+}
+// SC end
 
 ruma_common::priv_owned_str!(uniffi);
