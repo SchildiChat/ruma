@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.36.0
+
 Breaking changes:
 
 - The `DeserializeOwned` bound on the `StaticStateEventContent::Unsigned` associated type is only
@@ -29,6 +31,10 @@ Improvements:
   supported independently of the focus type.
 - `Focus` can now hold foci of unknown types. Use its `new()`, `focus_type()` and `data()`
   methods to construct and access them.
+- `Mentions` ignores invalid user IDs during deserialization. The deserialization error of invalid
+  items is logged at the debug level.
+- Add the `prev_sender` field to `StateUnsigned` and `RoomMemberUnsigned`, due to a clarification
+  in the Matrix spec.
 
 [MSC4532]: https://github.com/matrix-org/matrix-spec-proposals/pull/4532
 [MSC4195]: https://github.com/matrix-org/matrix-spec-proposals/pull/4195

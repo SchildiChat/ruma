@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.21.0
+
 Breaking changes:
 
 - `OAuthClientScope` now requires that custom values are valid OAuth scopes.
@@ -9,13 +11,30 @@ Breaking changes:
   implementation, and deserializing it is no longer infallible.
 - The `IdDst` derive macro now requires the type to be `#[repr(transparent)]`, because the generated
   code transmutes `&str` into a reference to the type, which is only sound with this representation.
+- `serde::ignore_invalid_vec_items()` is renamed to `ignore_invalid_sequence_items` and is now generic
+  over the sequence type, allowing to use it with `BTreeSet<T>` as well as `Vec<T>`, for example.
 
 Improvements:
 
 - Add unstable support for [MSC4363] "OAuth step up authentication".
 - Add unstable support for [MSC4532] "Revised Social Presence".
+- Add `FeatureFlag::Msc4186Stable`, the stable feature flag for [MSC4186].
+- Add the `FeatureFlag` variants for the `/sync` extensions of [MSC4262], [MSC4508],
+  [MSC4538], [MSC4543], [MSC4548], [MSC4551] and [MSC4559].
+- Add `ErrorKind::DelayTooLarge` and `ErrorCode::DelayTooLarge` for the unstable
+  `ORG.MATRIX.MSC4140_DELAY_TOO_LARGE` error code of [MSC4140].
+- Add `RoomType::Policy` and `RoomTypeFilter::Policy` for the `m.policy` room type.
 
+[MSC4140]: https://github.com/matrix-org/matrix-spec-proposals/pull/4140
+[MSC4186]: https://github.com/matrix-org/matrix-spec-proposals/pull/4186
+[MSC4262]: https://github.com/matrix-org/matrix-spec-proposals/pull/4262
+[MSC4508]: https://github.com/matrix-org/matrix-spec-proposals/pull/4508
 [MSC4532]: https://github.com/matrix-org/matrix-spec-proposals/pull/4532
+[MSC4538]: https://github.com/matrix-org/matrix-spec-proposals/pull/4538
+[MSC4543]: https://github.com/matrix-org/matrix-spec-proposals/pull/4543
+[MSC4548]: https://github.com/matrix-org/matrix-spec-proposals/pull/4548
+[MSC4551]: https://github.com/matrix-org/matrix-spec-proposals/pull/4551
+[MSC4559]: https://github.com/matrix-org/matrix-spec-proposals/pull/4559
 
 ## 0.20.2
 

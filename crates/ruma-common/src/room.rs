@@ -18,6 +18,10 @@ use crate::{
 #[derive(Clone, StringEnum)]
 #[non_exhaustive]
 pub enum RoomType {
+    /// Defines the room as a moderation policy list.
+    #[ruma_enum(rename = "m.policy")]
+    Policy,
+
     /// Defines the room as a space.
     #[ruma_enum(rename = "m.space")]
     Space,
@@ -185,7 +189,7 @@ pub struct CustomJoinRule {
 #[cfg_attr(not(ruma_unstable_exhaustive_types), non_exhaustive)]
 pub struct Restricted {
     /// Allow rules which describe conditions that allow joining a room.
-    #[serde(default, deserialize_with = "crate::serde::ignore_invalid_vec_items")]
+    #[serde(default, deserialize_with = "crate::serde::ignore_invalid_sequence_items")]
     pub allow: Vec<AllowRule>,
 }
 

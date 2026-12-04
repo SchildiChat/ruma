@@ -7,7 +7,7 @@ homepage = "https://ruma.dev/"
 repository = "https://github.com/ruma/ruma"
 readme = "README.md"
 license = "MIT"
-version = "0.17.2"
+version = "0.18.0"
 edition = "2024"
 rust-version = { workspace = true }
 
@@ -184,11 +184,11 @@ unstable-msc4108 = ["ruma-common/unstable-msc4108", "ruma-client-api?/unstable-m
 unstable-msc4121 = ["ruma-client-api?/unstable-msc4121"]
 unstable-msc4125 = ["ruma-federation-api?/unstable-msc4125"]
 unstable-msc4140 = ["ruma-common/unstable-msc4140", "ruma-client-api?/unstable-msc4140"]
-unstable-msc4143 = ["ruma-client-api?/unstable-msc4143"]
+unstable-msc4143 = ["ruma-common/unstable-msc4143", "ruma-client-api?/unstable-msc4143"]
 unstable-msc4144 = ["ruma-events?/unstable-msc4144", "ruma-html?/unstable-msc4144"] # SC: Per-message profiles
 unstable-msc4171 = ["ruma-events?/unstable-msc4171"]
 unstable-msc4186 = ["ruma-common/unstable-msc4186", "ruma-client-api?/unstable-msc4186"]
-unstable-msc4195 = ["unstable-msc4143", "ruma-client-api?/unstable-msc4195", "ruma-federation-api?/unstable-msc4195"]
+unstable-msc4195 = ["unstable-msc4143", "ruma-common/unstable-msc4195", "ruma-client-api?/unstable-msc4195", "ruma-federation-api?/unstable-msc4195"]
 unstable-msc4203 = ["ruma-appservice-api?/unstable-msc4203"]
 unstable-msc4262 = ["ruma-common/unstable-msc4262", "ruma-client-api?/unstable-msc4262"]
 unstable-msc4274 = ["ruma-events?/unstable-msc4274"]
@@ -203,6 +203,7 @@ unstable-msc4319 = ["ruma-events?/unstable-msc4319"]
 unstable-msc4334 = ["ruma-events?/unstable-msc4334", "dep:language-tags"]
 unstable-msc4354 = ["ruma-events?/unstable-msc4354", "ruma-client-api?/unstable-msc4354"]
 unstable-msc4359 = ["ruma-events?/unstable-msc4359"]
+unstable-msc4360 = ["ruma-client-api?/unstable-msc4360"]
 unstable-msc4362 = ["ruma-events?/unstable-msc4362"]
 unstable-msc4363 = ["ruma-common/unstable-msc4363"]
 unstable-msc4380 = ["ruma-events?/unstable-msc4380"]
@@ -237,6 +238,7 @@ unstable-msc4540 = ["ruma-client-api?/unstable-msc4540"]
 unstable-msc4546 = ["ruma-events?/unstable-msc4546"]
 unstable-msc4559 = [
     "unstable-msc4532",
+    "ruma-common/unstable-msc4559",
     "ruma-client-api?/unstable-msc4559"
 ]
 unstable-msc4560 = ["ruma-common/unstable-msc4560", "ruma-events?/unstable-msc4560", "ruma-client-api?/unstable-msc4560", "ruma-federation-api?/unstable-msc4560"]

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.26.0
+
 Breaking changes:
 
 - The `membership::get_mutual_rooms::unstable` module is renamed to `msc2666` to match the new
@@ -10,9 +12,17 @@ Breaking changes:
   `authenticated_media::get_media_config::v1` and `media::get_media_config::v3`
   modules is now an `Option<UInt>`, as `m.upload.size` is optional in the
   spec. `Response::new()` takes an `Option<UInt>` accordingly.
+- The sticky events sliding sync extension follows the latest version of [MSC4480]: the `since`
+  field of the request and the `next_batch` field of the response were removed, and the request
+  gained the `lists` and `rooms` fields.
+- The `ToDevice`, `E2EE` and `ThreadSubscriptions` request types of `sync::sync_events::msc4186`
+  are now the ones of `sync::sync_events::v4`: their `enabled` field is a `bool`, and their
+  `is_empty()` method is renamed to `is_disabled()`.
 
 Bug fixes:
 
+- The `presence` and `status` fields of the `PresenceUpdate` of the presence sliding sync extension
+  are optional, as defined in [MSC4559].
 - Deserializing `Capabilities` no longer fails when the server sends both
   `m.profile_fields` and `uk.tcpip.msc4133.profile_fields`. The stable name
   takes precedence.
@@ -23,6 +33,8 @@ Improvements:
 
 - Updated support for unstable MSC4388 with new `txn_id` field on update requests.
 - Delay fields in `send_delayed_event` requests are now `delay_ms` instead of `delay`.
+- `delayed_events::update_delayed_event::msc4140_v2` now requires an access token, as all
+  delayed event endpoints are authenticated in the latest version of [MSC4140].
 - Add unstable support for [MSC4532] "Revised Social Presence".
 - Add unstable support for the `presence` sliding sync extension, as defined in [MSC4559].
 - The following modules are renamed to match the new unstable endpoint naming convention:
@@ -33,7 +45,6 @@ Improvements:
   - `rendezvous::create_rendezvous_session::unstable_msc4108` is renamed to `msc4108` and
     `rendezvous::*::unstable(_msc4388)` are renamed to `msc4388`.
   - `retention::get_retention_configuration::unstable` is renamed to `msc1763`.
-  - `rtc::livekit::*::v1` are renamed to `msc4195`.
   - `rtc::transports::v1` is renamed to `msc4143`.
   - `state::get_stripped_state::unstable` is renamed to `msc4560`.
   - `sync::sync_events::v5` is renamed to `msc4186`.
@@ -46,9 +57,31 @@ Improvements:
   used by implementations of earlier versions of MSC4195 moved to the deprecated
   `RtcTransport::LegacyLiveKit` variant, which holds a deprecated `LegacyLiveKitRtcTransport`.
   This type can hold either or both of `url` and `livekit_service_url`.
+- Add `sync::sync_events::v4` for the `/v4/sync` endpoint of [MSC4186], behind the
+  `unstable-msc4186` cargo feature. Its extensions follow [MSC4508], [MSC4538], [MSC4543],
+  [MSC4548] and [MSC4551].
+- Add conversions from the `sync::sync_events::v4` request and response to the `msc4186` request
+  and response.
+- Add support for stable RTC transports discovery endpoint (`rtc::transports::v1`).
+- Add support for the stable LiveKit endpoints, which `rtc::livekit::get_token::v1` and
+  `rtc::livekit::delegate_delayed_leave::v1` select when the homeserver advertises the
+  `org.matrix.msc4195.stable` feature.
+- Add unstable support for [MSC4360] "Threads extension to Sliding Sync", with the `threads`
+  extension of `sync::sync_events::v4` and `sync::sync_events::msc4186` and the
+  `threads::get_thread_updates` endpoint.
+- Add stable support for the `m.preview_url` capability, as defined in [MSC4452].
 
+[MSC4186]: https://github.com/matrix-org/matrix-spec-proposals/pull/4186
 [MSC4354]: https://github.com/matrix-org/matrix-spec-proposals/pull/4354
+[MSC4360]: https://github.com/matrix-org/matrix-spec-proposals/pull/4360
+[MSC4452]: https://github.com/matrix-org/matrix-spec-proposals/pull/4452
+[MSC4480]: https://github.com/matrix-org/matrix-spec-proposals/pull/4480
+[MSC4508]: https://github.com/matrix-org/matrix-spec-proposals/pull/4508
 [MSC4532]: https://github.com/matrix-org/matrix-spec-proposals/pull/4532
+[MSC4538]: https://github.com/matrix-org/matrix-spec-proposals/pull/4538
+[MSC4543]: https://github.com/matrix-org/matrix-spec-proposals/pull/4543
+[MSC4548]: https://github.com/matrix-org/matrix-spec-proposals/pull/4548
+[MSC4551]: https://github.com/matrix-org/matrix-spec-proposals/pull/4551
 [MSC4559]: https://github.com/matrix-org/matrix-spec-proposals/pull/4559
 
 ## 0.25.2
