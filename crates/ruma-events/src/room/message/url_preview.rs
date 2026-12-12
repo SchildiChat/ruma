@@ -83,6 +83,12 @@ pub struct UrlPreview {
     #[serde(rename = "og:description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
 
+    /// SC: Website name
+    #[serde(rename = "og:site_name", skip_serializing_if = "Option::is_none")]
+    pub site_name: Option<String>,
+
+    /// Metadata of a preview image if given.
+
     /// Metadata of a preview image if given.
     #[serde(flatten, skip_serializing_if = "Option::is_none")]
     pub image: Option<PreviewImage>,
@@ -96,6 +102,7 @@ impl UrlPreview {
             url: None,
             image: None,
             description: None,
+            site_name: None, // SC
             title: None,
         }
     }
@@ -107,6 +114,7 @@ impl UrlPreview {
             url: Some(url),
             image: None,
             description: None,
+            site_name: None, // SC
             title: None,
         }
     }
