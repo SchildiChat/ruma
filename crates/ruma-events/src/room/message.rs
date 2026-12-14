@@ -48,6 +48,8 @@ mod without_relation;
 mod per_message_profile;
 #[cfg(feature = "unstable-msc4144")]
 pub use self::per_message_profile::PerMessageProfile;
+#[cfg(feature = "unstable-msc4095")]
+pub(crate) mod sc_url_preview_serde;
 // SC end
 
 #[cfg(feature = "unstable-msc3245-v1-compat")]

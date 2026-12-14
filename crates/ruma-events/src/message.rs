@@ -132,9 +132,9 @@ pub struct MessageEventContent {
     /// [MSC4095](https://github.com/matrix-org/matrix-spec-proposals/pull/4095)-style bundled url previews
     #[cfg(feature = "unstable-msc4095")]
     #[serde(
-        rename = "com.beeper.linkpreviews",
+        flatten,
         skip_serializing_if = "Option::is_none",
-        alias = "m.url_previews"
+        with = "crate::room::message::sc_url_preview_serde"
     )]
     pub url_previews: Option<Vec<UrlPreview>>,
 }
