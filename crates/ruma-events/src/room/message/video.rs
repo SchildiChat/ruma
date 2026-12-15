@@ -12,6 +12,11 @@ use crate::room::{
     message::media_caption::{caption, formatted_caption},
 };
 
+// SC start
+#[cfg(feature = "unstable-msc4095")]
+use super::UrlPreview;
+// SC end
+
 /// The payload for a video message.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[cfg_attr(not(ruma_unstable_exhaustive_types), non_exhaustive)]
@@ -57,6 +62,15 @@ pub struct VideoMessageEventContent {
         deserialize_with = "ruma_common::serde::default_on_error"
     )]
     pub circle: bool,
+
+    /// SC: Bundled URL previews for the media caption.
+    #[cfg(feature = "unstable-msc4095")]
+    #[serde(
+        flatten,
+        skip_serializing_if = "Option::is_none",
+        with = "super::sc_url_preview_serde"
+    )]
+    pub url_previews: Option<Vec<UrlPreview>>,
 }
 
 impl VideoMessageEventContent {
@@ -70,6 +84,8 @@ impl VideoMessageEventContent {
             info: None,
             #[cfg(feature = "unstable-msc4546")]
             circle: false,
+            #[cfg(feature = "unstable-msc4095")]
+            url_previews: None, // SC
         }
     }
 

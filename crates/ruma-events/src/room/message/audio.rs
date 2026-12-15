@@ -10,6 +10,11 @@ use crate::room::{
     message::media_caption::{caption, formatted_caption},
 };
 
+// SC start
+#[cfg(feature = "unstable-msc4095")]
+use super::UrlPreview;
+// SC end
+
 /// The payload for an audio message.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[cfg_attr(not(ruma_unstable_exhaustive_types), non_exhaustive)]
@@ -56,6 +61,15 @@ pub struct AudioMessageEventContent {
     #[cfg(feature = "unstable-msc3245-v1-compat")]
     #[serde(rename = "org.matrix.msc3245.voice", skip_serializing_if = "Option::is_none")]
     pub voice: Option<UnstableVoiceContentBlock>,
+
+    /// SC: Bundled URL previews for the media caption.
+    #[cfg(feature = "unstable-msc4095")]
+    #[serde(
+        flatten,
+        skip_serializing_if = "Option::is_none",
+        with = "super::sc_url_preview_serde"
+    )]
+    pub url_previews: Option<Vec<UrlPreview>>,
 }
 
 impl AudioMessageEventContent {
@@ -71,6 +85,8 @@ impl AudioMessageEventContent {
             audio: None,
             #[cfg(feature = "unstable-msc3245-v1-compat")]
             voice: None,
+            #[cfg(feature = "unstable-msc4095")]
+            url_previews: None, // SC
         }
     }
 

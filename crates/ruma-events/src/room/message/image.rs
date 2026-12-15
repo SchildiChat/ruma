@@ -7,6 +7,11 @@ use crate::room::{
     message::media_caption::{caption, formatted_caption},
 };
 
+// SC start
+#[cfg(feature = "unstable-msc4095")]
+use super::UrlPreview;
+// SC end
+
 /// The payload for an image message.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[cfg_attr(not(ruma_unstable_exhaustive_types), non_exhaustive)]
@@ -37,12 +42,29 @@ pub struct ImageMessageEventContent {
     /// Metadata about the image referred to in `source`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub info: Option<Box<ImageInfo>>,
+
+    /// SC: Bundled URL previews for the media caption.
+    #[cfg(feature = "unstable-msc4095")]
+    #[serde(
+        flatten,
+        skip_serializing_if = "Option::is_none",
+        with = "super::sc_url_preview_serde"
+    )]
+    pub url_previews: Option<Vec<UrlPreview>>,
 }
 
 impl ImageMessageEventContent {
     /// Creates a new `ImageMessageEventContent` with the given body and source.
     pub fn new(body: String, source: MediaSource) -> Self {
-        Self { body, formatted: None, filename: None, source, info: None }
+        Self {
+            body,
+            formatted: None,
+            filename: None,
+            source,
+            info: None,
+            #[cfg(feature = "unstable-msc4095")]
+            url_previews: None, // SC
+        }
     }
 
     /// Creates a new non-encrypted `ImageMessageEventContent` with the given body and url.
